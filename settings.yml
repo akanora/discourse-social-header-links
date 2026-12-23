@@ -1,0 +1,46 @@
+social_links:
+  type: objects
+  default: []
+  schema:
+    name: link
+    identifier: name
+    properties:
+      name:
+        type: string
+        required: true
+        validations:
+          min_length: 1
+          max_length: 60
+      url:
+        type: string
+        required: true
+        validations:
+          min_length: 1
+          max_length: 2048
+          url: true
+      icon:
+        type: enum
+        required: true
+        choices:
+          - instagram
+          - tiktok
+          - x
+          - youtube
+          - facebook
+          - github
+          - discord
+          - reddit
+          - linkedin
+          - telegram
+          - website
+
+position:
+  type: enum
+  default: before_search
+  choices:
+    - before_search
+    - after_search
+
+open_in_new_tab:
+  type: boolean
+  default: true

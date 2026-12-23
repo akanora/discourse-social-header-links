@@ -1,0 +1,19 @@
+en:
+  theme_metadata:
+    description: "Add customizable inline SVG social media links to the Discourse header."
+    settings:
+      social_links:
+        description: "Configure the social links displayed in the Discourse header."
+        schema:
+          properties:
+            name:
+              label: "Display name"
+              description: "Accessible label and tooltip shown for the link."
+            url:
+              label: "URL"
+              description: "Destination URL (http, https, or mailto)."
+            icon:
+              label: "Icon"
+              description: "Inline SVG icon to display for this link."
+      position: "Where to display the social links relative to the header search icon."
+      open_in_new_tab: "Open social links in a new browser tab."
