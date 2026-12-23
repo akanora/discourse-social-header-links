@@ -33,6 +33,19 @@ social_links:
           - linkedin
           - telegram
           - website
+          - custom
+      custom_icon:
+        type: upload
+      open_in_new_tab:
+        type: boolean
+      enabled:
+        type: boolean
+      show_on:
+        type: enum
+        choices:
+          - all
+          - desktop
+          - mobile
 
 position:
   type: enum
@@ -40,7 +53,3 @@ position:
   choices:
     - before_search
     - after_search
-
-open_in_new_tab:
-  type: bool
-  default: true

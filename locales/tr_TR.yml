@@ -1,6 +1,6 @@
 tr_TR:
   theme_metadata:
-    description: "Discourse header alanına özelleştirilebilir satır içi SVG sosyal medya bağlantıları ekler."
+    description: "Discourse header alanına özelleştirilebilir satır içi SVG veya özel yüklenmiş simgeli sosyal medya bağlantıları ekler."
     settings:
       social_links:
         description: "Discourse header alanında gösterilecek sosyal medya bağlantılarını yapılandırın."
@@ -11,9 +11,20 @@ tr_TR:
               description: "Bağlantı için erişilebilir etiket ve ipucu metni."
             url:
               label: "URL"
-              description: "Hedef URL (http, https veya mailto)."
+              description: "Hedef URL (http, https, mailto veya göreli yol)."
             icon:
               label: "Simge"
-              description: "Bu bağlantı için gösterilecek satır içi SVG simgesi."
+              description: "Yerleşik satır içi SVG simgelerinden birini seçin veya yüklenen görseli kullanmak için 'custom' seçin."
+            custom_icon:
+              label: "Özel simge yükle"
+              description: "İsteğe bağlı özel simge görseli (SVG, PNG veya WebP). Yüklendiğinde seçili yerleşik simgenin yerine kullanılır."
+            open_in_new_tab:
+              label: "Yeni sekmede aç"
+              description: "Bu bağlantıyı yeni tarayıcı sekmesinde aç (varsayılan olarak açık)."
+            enabled:
+              label: "Etkin"
+              description: "Bağlantıyı silmeden geçici olarak açıp kapatın (varsayılan olarak açık)."
+            show_on:
+              label: "Görünürlük"
+              description: "Bu bağlantının nerede görüneceğini seçin: tüm cihazlar, yalnızca masaüstü veya yalnızca mobil."
       position: "Sosyal bağlantıların header arama simgesine göre konumunu seçin."
-      open_in_new_tab: "Sosyal bağlantıları yeni tarayıcı sekmesinde aç."

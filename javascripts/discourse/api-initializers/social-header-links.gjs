@@ -12,7 +12,6 @@ export default apiInitializer("1.8.0", (api) => {
     return;
   }
 
-  const openInNewTab = Boolean(settings.open_in_new_tab);
   const placement =
     settings.position === "after_search"
       ? { after: "search" }
@@ -20,9 +19,7 @@ export default apiInitializer("1.8.0", (api) => {
 
   api.headerIcons.add(
     "social-header-links",
-    <template>
-      <SocialHeaderLinks @links={{links}} @openInNewTab={{openInNewTab}} />
-    </template>,
+    <template><SocialHeaderLinks @links={{links}} /></template>,
     placement
   );
 });

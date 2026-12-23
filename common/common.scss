@@ -42,9 +42,21 @@
     height: 1.25em;
     pointer-events: none;
   }
+
+  .social-header-icon--custom {
+    object-fit: contain;
+  }
+}
+
+.desktop-view .social-header-link--show-mobile {
+  display: none;
 }
 
 .mobile-view {
+  .social-header-link--show-desktop {
+    display: none;
+  }
+
   .social-header-links {
     gap: 0;
   }
@@ -61,6 +73,10 @@
 }
 
 @media (width <= 600px) {
+  .social-header-link--show-desktop {
+    display: none;
+  }
+
   .social-header-links {
     gap: 0;
   }
@@ -73,5 +89,11 @@
       width: 1.15em;
       height: 1.15em;
     }
+  }
+}
+
+@media (width > 600px) {
+  .social-header-link--show-mobile {
+    display: none;
   }
 }

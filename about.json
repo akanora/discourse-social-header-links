@@ -4,6 +4,6 @@
   "about_url": "https://github.com/akanora/discourse-social-header-links",
   "license_url": "https://opensource.org/license/mit",
   "authors": "akanora",
-  "theme_version": "1.0.0",
+  "theme_version": "1.1.0",
   "minimum_discourse_version": "3.3.0"
 }

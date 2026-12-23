@@ -5,14 +5,24 @@ const SocialHeaderLinks = <template>
     <div class="social-header-links">
       {{#each @links as |link|}}
         <a
-          class="social-header-link social-header-link--{{link.icon}}"
+          class="social-header-link social-header-link--{{link.icon}} social-header-link--show-{{link.showOn}}"
           href={{link.url}}
           title={{link.name}}
           aria-label={{link.name}}
-          target={{if @openInNewTab "_blank"}}
-          rel={{if @openInNewTab "noopener noreferrer"}}
+          target={{if link.openInNewTab "_blank"}}
+          rel={{if link.openInNewTab "noopener noreferrer"}}
         >
-          <SocialIcon @name={{link.icon}} />
+          {{#if link.customIconUrl}}
+            <img
+              class="social-header-icon social-header-icon--custom"
+              src={{link.customIconUrl}}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
+          {{else}}
+            <SocialIcon @name={{link.icon}} />
+          {{/if}}
         </a>
       {{/each}}
     </div>

@@ -12,7 +12,10 @@ export const SUPPORTED_ICONS = Object.freeze([
   "website",
 ]);
 
+export const VISIBILITY_OPTIONS = Object.freeze(["all", "desktop", "mobile"]);
+
 const ALLOWED_ICON_SET = new Set(SUPPORTED_ICONS);
+const ALLOWED_VISIBILITY_SET = new Set(VISIBILITY_OPTIONS);
 const ALLOWED_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 
 /**
@@ -60,7 +63,14 @@ export function sanitizeUrl(rawUrl) {
  * Normalizes and filters the configured social_links setting entries.
  *
  * @param {unknown} rawLinks
- * @returns {Array<{name: string, url: string, icon: string}>}
+ * @returns {Array<{
+ *   name: string,
+ *   url: string,
+ *   icon: string,
+ *   customIconUrl: string|null,
+ *   openInNewTab: boolean,
+ *   showOn: string
+ * }>}
  */
 export function normalizeSocialLinks(rawLinks) {
   if (!Array.isArray(rawLinks)) {
@@ -74,6 +84,10 @@ export function normalizeSocialLinks(rawLinks) {
       continue;
     }
 
+    if (entry.enabled === false) {
+      continue;
+    }
+
     const name = typeof entry.name === "string" ? entry.name.trim() : "";
     const url = sanitizeUrl(entry.url);
 
@@ -81,11 +95,27 @@ export function normalizeSocialLinks(rawLinks) {
       continue;
     }
 
+    const customIconUrl = sanitizeUrl(entry.custom_icon);
     const rawIcon =
       typeof entry.icon === "string" ? entry.icon.trim().toLowerCase() : "";
     const icon = ALLOWED_ICON_SET.has(rawIcon) ? rawIcon : "website";
 
-    normalized.push({ name, url, icon });
+    const openInNewTab = entry.open_in_new_tab !== false;
+
+    const rawShowOn =
+      typeof entry.show_on === "string"
+        ? entry.show_on.trim().toLowerCase()
+        : "";
+    const showOn = ALLOWED_VISIBILITY_SET.has(rawShowOn) ? rawShowOn : "all";
+
+    normalized.push({
+      name,
+      url,
+      icon,
+      customIconUrl,
+      openInNewTab,
+      showOn,
+    });
   }
 
   return normalized;
