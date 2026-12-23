@@ -42,5 +42,5 @@ position:
     - after_search
 
 open_in_new_tab:
-  type: boolean
+  type: bool
   default: true
